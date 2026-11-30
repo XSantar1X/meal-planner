@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Планировщик питания</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Каталог блюд -->
+    <div class="sidebar">
+        <h2>Каталог блюд</h2>
+        
+        <!-- Форма добавления блюда -->
+        <div class="add-dish-form">
+            <input type="text" id="new-name" placeholder="Название блюда">
+            <select id="new-type">
+                <option value="Завтрак">Завтрак</option>
+                <option value="Обед">Обед</option>
+                <option value="Ужин">Ужин</option>
+            </select>
+            <input type="text" id="new-ingredients" placeholder="Ингредиенты (через запятую)">
+            <button onclick="addDish()">Добавить блюдо</button>
+        </div>
+
+        <div id="catalog-list"></div>
+    </div>
+
+    <!-- Сетка меню -->
+    <div class="main-content">
+        <div class="controls">
+            <button class="btn-random" onclick="randomMenu()">Случайное меню</button>
+            <button class="btn-clear" onclick="clearMenu()">Очистить меню</button>
+            <button class="btn-reset" onclick="resetApp()">Сбросить всё</button>
+        </div>
+        <div class="week-grid" id="week-grid"></div>
+    </div>
+
+    <!-- Список покупок -->
+    <div class="shopping-list">
+        <h3>Список покупок</h3>
+        <ul id="shopping-ul"><li class="empty">Выберите блюда</li></ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

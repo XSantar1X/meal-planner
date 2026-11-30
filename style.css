@@ -1,0 +1,234 @@
+* { 
+    box-sizing: border-box; 
+    font-family: Arial, sans-serif; 
+}
+
+body { 
+    background-color: #f4f4f9; 
+    margin: 0; 
+    padding: 20px; 
+    display: flex; 
+    gap: 20px; 
+}
+
+/* Левая панель - каталог */
+.sidebar { 
+    width: 300px; 
+    background: white; 
+    padding: 15px; 
+    border-radius: 8px; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+    height: fit-content; 
+}
+
+.sidebar h2 { 
+    margin-top: 0; 
+    font-size: 18px; 
+}
+
+/* Форма добавления */
+.add-dish-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #eee;
+}
+
+.add-dish-form input, 
+.add-dish-form select {
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.add-dish-form button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.add-dish-form button:hover {
+    background: #0056b3;
+}
+
+/* Элемент каталога */
+.dish-item { 
+    border-bottom: 1px solid #eee; 
+    padding: 10px 0; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.dish-info { 
+    font-size: 14px; 
+}
+
+.dish-info strong { 
+    display: block; 
+    margin-bottom: 3px; 
+}
+
+.dish-info span { 
+    color: #666; 
+    font-size: 12px; 
+}
+
+.btn-del { 
+    background: #ff4d4d; 
+    color: white; 
+    border: none; 
+    padding: 4px 8px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-size: 12px; 
+}
+
+.btn-del:hover { 
+    background: #cc0000; 
+}
+
+/* Центральная часть - сетка */
+.main-content { 
+    flex: 1; 
+}
+
+.controls { 
+    margin-bottom: 15px; 
+    display: flex; 
+    gap: 10px; 
+    flex-wrap: wrap;
+}
+
+.btn-random { 
+    background: #28a745; 
+    color: white; 
+    border: none; 
+    padding: 10px 20px; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    font-size: 16px; 
+}
+
+.btn-random:hover { 
+    background: #218838; 
+}
+
+.btn-clear { 
+    background: #ffc107; 
+    color: black; 
+    border: none; 
+    padding: 10px 20px; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    font-size: 16px; 
+}
+
+.btn-clear:hover { 
+    background: #e0a800; 
+}
+
+.btn-reset { 
+    background: #6c757d; 
+    color: white; 
+    border: none; 
+    padding: 10px 20px; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    font-size: 16px; 
+}
+
+.btn-reset:hover { 
+    background: #5a6268; 
+}
+
+.week-grid { 
+    display: grid; 
+    grid-template-columns: repeat(7, 1fr); 
+    gap: 10px; 
+}
+
+.day-column { 
+    background: white; 
+    padding: 10px; 
+    border-radius: 8px; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+}
+
+.day-title { 
+    text-align: center; 
+    font-weight: bold; 
+    margin-bottom: 10px; 
+    padding-bottom: 5px; 
+    border-bottom: 2px solid #eee; 
+}
+
+.meal-slot { 
+    margin-bottom: 10px; 
+}
+
+.meal-slot label { 
+    display: block; 
+    font-size: 12px; 
+    color: #666; 
+    margin-bottom: 3px; 
+}
+
+.meal-slot select { 
+    width: 100%; 
+    padding: 5px; 
+    border: 1px solid #ccc; 
+    border-radius: 4px; 
+}
+
+.meal-slot select.has-dish { 
+    border-color: #28a745; 
+    background-color: #f0fff4; 
+}
+
+/* Правая панель - покупки */
+.shopping-list { 
+    width: 250px; 
+    background: white; 
+    padding: 15px; 
+    border-radius: 8px; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+    height: fit-content; 
+}
+
+.shopping-list h3 { 
+    margin-top: 0; 
+    font-size: 18px; 
+}
+
+.shopping-list ul { 
+    list-style: none; 
+    padding: 0; 
+    margin: 0; 
+}
+
+.shopping-list li { 
+    padding: 8px 0; 
+    border-bottom: 1px solid #eee; 
+    display: flex; 
+    justify-content: space-between; 
+    font-size: 14px; 
+}
+
+.qty { 
+    color: #007bff; 
+    font-weight: bold; 
+}
+
+.empty { 
+    color: #999; 
+    font-style: italic; 
+    font-size: 14px; 
+}
