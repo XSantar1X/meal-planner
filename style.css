@@ -11,7 +11,6 @@ body {
     gap: 20px; 
 }
 
-/* Левая панель - каталог */
 .sidebar { 
     width: 300px; 
     background: white; 
@@ -26,7 +25,6 @@ body {
     font-size: 18px; 
 }
 
-/* Форма добавления */
 .add-dish-form {
     display: flex;
     flex-direction: column;
@@ -58,7 +56,6 @@ body {
     background: #0056b3;
 }
 
-/* Элемент каталога */
 .dish-item { 
     border-bottom: 1px solid #eee; 
     padding: 10px 0; 
@@ -95,7 +92,6 @@ body {
     background: #cc0000; 
 }
 
-/* Центральная часть - сетка */
 .main-content { 
     flex: 1; 
 }
@@ -193,7 +189,6 @@ body {
     background-color: #f0fff4; 
 }
 
-/* Правая панель - покупки */
 .shopping-list { 
     width: 250px; 
     background: white; 
