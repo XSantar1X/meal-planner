@@ -1,4 +1,3 @@
-// --- 1. БАЗА ДАННЫХ ---
 const defaultDishes = [
     { id: 1, name: 'Овсянка', type: 'Завтрак', ingredients: ['Овсянка', 'Молоко', 'Мед'] },
     { id: 2, name: 'Омлет', type: 'Завтрак', ingredients: ['Яйца', 'Молоко', 'Сыр'] },
@@ -12,11 +11,9 @@ const defaultDishes = [
 const daysOfWeek = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
 const mealTypes = ['Завтрак', 'Обед', 'Ужин'];
 
-// Переменные состояния
 let dishes = JSON.parse(localStorage.getItem('dishes')) || [...defaultDishes];
 let menu = JSON.parse(localStorage.getItem('menu')) || {};
 
-// --- 2. ИНИЦИАЛИЗАЦИЯ И РЕНДЕР ---
 function init() {
     renderCatalog();
     renderWeekGrid();
@@ -83,7 +80,6 @@ function renderWeekGrid() {
     });
 }
 
-// --- 3. ЛОГИКА ---
 function assignDish(day, meal, dishId) {
     if (dishId) {
         menu[`${day}_${meal}`] = parseInt(dishId);
@@ -100,7 +96,6 @@ function deleteDish(id) {
 
     dishes = dishes.filter(d => d.id !== id);
 
-    // Удаляем из меню, если оно там было назначено
     Object.keys(menu).forEach(key => {
         if (menu[key] === id) {
             delete menu[key];
@@ -180,9 +175,6 @@ function updateShoppingList() {
     });
 }
 
-// --- 4. НОВЫЕ ФУНКЦИИ (Добавление и Сброс) ---
-
-// Функция добавления нового блюда
 function addDish() {
     const name = document.getElementById('new-name').value.trim();
     const type = document.getElementById('new-type').value;
@@ -193,10 +185,7 @@ function addDish() {
         return;
     }
 
-    // Превращаем строку "Мясо, Соль, Лук" в массив ['Мясо', 'Соль', 'Лук']
     const ingredients = ingredientsRaw.split(',').map(i => i.trim()).filter(i => i !== '');
-
-    // Генерируем уникальный ID
     const newId = dishes.length > 0 ? Math.max(...dishes.map(d => d.id)) + 1 : 1;
 
     const newDish = {
@@ -207,32 +196,27 @@ function addDish() {
     };
 
     dishes.push(newDish);
-    
     saveData();
     renderCatalog();
 
-    // Очищаем форму
     document.getElementById('new-name').value = '';
     document.getElementById('new-ingredients').value = '';
 }
 
-// Функция полного сброса (возвращает заводские блюда)
 function resetApp() {
     if (!confirm('Это удалит все ваши изменения и вернет стандартный набор блюд. Продолжить?')) return;
     
-    // Очищаем хранилище браузера
     localStorage.clear();
-    
-    // Возвращаем исходные данные
     dishes = [...defaultDishes];
     menu = {};
     
-    // Сохраняем и перерисовываем
     saveData();
     renderCatalog();
     renderWeekGrid();
     updateShoppingList();
 }
+
+init();
 
 // Запуск при загрузке страницы
 init();
